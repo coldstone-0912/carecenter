@@ -1,9 +1,20 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 spring:
   datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/carecenter?useSSL=false&serverTimezone=UTC&rewriteBatchedStatements=true&characterEncoding=utf8
-    username: root
-    password: 123456
-      
+    url: ${DB_URL:jdbc:mysql://localhost:3306/carecenter?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC}
+    username: ${DB_USER:carecenter}
+    password: ${DB_PASSWORD:}
+    hikari:
+      connection-init-sql: ${DB_INIT_SQL:SET time_zone = '+00:00'}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  jackson:
+    time-zone: UTC
+    deserialization:
+      fail-on-unknown-properties: true
+care:
+  admin-password: ${CARE_ADMIN_PASSWORD:}
+  nurse-password: ${CARE_NURSE_PASSWORD:}

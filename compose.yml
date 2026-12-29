@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: carecenter
+      MYSQL_USER: carecenter
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - care-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  backend:
+    build: .
+    environment:
+      DB_URL: jdbc:mysql://db:3306/carecenter?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC
+      DB_USER: carecenter
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      CARE_ADMIN_PASSWORD: ${CARE_ADMIN_PASSWORD:?Set CARE_ADMIN_PASSWORD in .env}
+      CARE_NURSE_PASSWORD: ${CARE_NURSE_PASSWORD:?Set CARE_NURSE_PASSWORD in .env}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8088:80"
+    depends_on:
+      - backend
+volumes:
+  care-db:

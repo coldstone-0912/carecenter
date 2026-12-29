@@ -1,4 +1,9 @@
 HELP.md
+/.env
+/.local-demo/
+**/node_modules/
+**/dist/
+*.log
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/

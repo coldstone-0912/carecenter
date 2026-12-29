@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:caretest;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    hikari:
+      connection-init-sql: SELECT 1
+  sql:
+    init:
+      mode: always
+care:
+  admin-password: test-admin-password
+  nurse-password: test-nurse-password
